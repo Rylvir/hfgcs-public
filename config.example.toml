@@ -1,0 +1,57 @@
+# Copy to config.toml and pass with --config. Every key is optional.
+receiver_id = "airspyhf-local"
+soapy_args = "driver=airspyhf"
+hang_seconds = 4.0
+preroll_seconds = 1.5
+# postroll_seconds = 2.0         # audio kept after the last block that held the squelch open
+open_snr_db = 8.0
+close_snr_db = 5.0
+# Squelch (docs/squelch.md). The hilltop recorders set squelch = "v2" and leave v1
+# logging to <catalog stem>.squelch-shadow.jsonl. Compare with
+# `python -m hfgcs.shadow --catalog <catalog>`. squelch_shadow = "" turns that off.
+# squelch = "v2"
+# squelch_shadow = "v1"
+# shadow_file = "data/hfgcs_catalog.squelch-shadow.jsonl"
+# v2 only:
+# open_window_seconds = 3.0      # opens on min_activity_seconds above open_snr_db within this
+# warmup_seconds = 3.0           # first floor = median of this much audio
+# noise_floor_tau_seconds = 4.0
+# stuck_seconds = 20.0           # close a capture whose level has been flat this long...
+# stuck_flat_db = 2.0            # ...flat = standard deviation below this
+# fsk_stuck_seconds = 0.0        # v2: close once 850 Hz / 75 Bd FSK held this long with no voice (0 = off)
+# voice_detect = true            # also open/hold on voice (pitch) in the audio
+# voice_open_seconds = 0.15      # opens once this much of the last voice_window_seconds is voiced...
+# voice_hold_seconds = 0.03      # ...and stays open while at least this much is
+# voice_window_seconds = 3.0
+# voice_min_r = 0.45             # a 10 ms frame is voiced at this pitch correlation (0..1)
+# drop_unvoiced = true           # v2 recording: a capture is saved only if it had a voice run
+#                                # (voice_open_seconds of voiced frames inside one voice window)
+# anomaly_detector = "off"       # signal-based anomaly detector (docs/anomaly.md): off | shadow (log
+#                                # lines only) | on (events to <catalog stem>.anomaly.jsonl). No ntfy.
+# long_hang_seconds = 8.0        # hang once a capture has run long_hang_after_seconds
+# long_hang_after_seconds = 10.0
+# channels = [4724, 6739, 8992, 11175, 13200, 15016]
+# Or pick named groups from hfgcs.config.FREQUENCY_GROUPS:
+# channel_groups = ["voice"]            # default
+# channel_groups = ["voice", "ale"]     # ALE needs a decoder; USB audio is recorded as-is
+
+# Receiver backend: soapy (default) | openwebrx | kiwisdr | file
+# See docs/sources.md, including the etiquette rules for shared receivers.
+# source = "openwebrx"
+#
+# [openwebrx]
+# url = "https://example.com/waterfall"
+# allow_profile_switch = false   # never retune the shared radio unless the owner agrees
+#
+# [kiwisdr]
+# enabled = false                # set to true by hand after reading docs/sources.md
+# ident = ""                     # your callsign/name, shown to the sysop
+# hosts = ["kiwisdr.example.org:8073"]
+# channel_khz = 8992
+# rssi = true                    # kiwirecorder --progress: the Kiwi's S-meter for the v2 squelch
+# session_max_s = 1320          # release the slot after 22 min ...
+# session_grace_s = 300          # ... but run on up to this long while live traffic is being recorded
+# slow_stream_ratio = 0.75       # drop a session that delivers less audio than this share of real time
+#
+# [file]
+# path = "recording.wav"
